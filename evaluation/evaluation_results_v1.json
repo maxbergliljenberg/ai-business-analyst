@@ -1,0 +1,1947 @@
+[
+    {
+        "id": "E01",
+        "category": "Sales",
+        "question": "What was total revenue in Q2 2013?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.4,
+        "tokens": 2237,
+        "generated_sql": "SELECT SUM(F.SalesAmount) AS TotalRevenue\nFROM FactInternetSales F\nJOIN DimDate D ON F.OrderDateKey = D.DateKey\nWHERE D.CalendarYear = 2013\n  AND D.CalendarQuarter = 2;",
+        "reference_sql": "SELECT SUM(s.SalesAmount) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013 AND d.CalendarQuarter=2",
+        "expected_result": {
+            "columns": [
+                "SUM(s.SalesAmount)"
+            ],
+            "data": [
+                [
+                    3973793.48
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "TotalRevenue"
+            ],
+            "data": [
+                [
+                    3973793.48
+                ]
+            ]
+        },
+        "message": "Total revenue for the second quarter of 2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E02",
+        "category": "Sales",
+        "question": "How many unique orders were placed in 2012?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.28,
+        "tokens": 2231,
+        "generated_sql": "SELECT COUNT(DISTINCT f.SalesOrderNumber) AS Orders_2012\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2012;",
+        "reference_sql": "SELECT COUNT(DISTINCT s.SalesOrderNumber) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2012",
+        "expected_result": {
+            "columns": [
+                "COUNT(DISTINCT s.SalesOrderNumber)"
+            ],
+            "data": [
+                [
+                    3269
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Orders_2012"
+            ],
+            "data": [
+                [
+                    3269
+                ]
+            ]
+        },
+        "message": "Counts distinct order numbers for orders with order dates in 2012.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E03",
+        "category": "Sales",
+        "question": "Hur många enheter såldes i december 2013?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.33,
+        "tokens": 2263,
+        "generated_sql": "SELECT SUM(fis.OrderQuantity) AS UnitsSold\nFROM FactInternetSales fis\nJOIN DimDate d ON fis.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2013 AND d.MonthNumberOfYear = 12;",
+        "reference_sql": "SELECT SUM(s.OrderQuantity) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013 AND d.MonthNumberOfYear=12",
+        "expected_result": {
+            "columns": [
+                "SUM(s.OrderQuantity)"
+            ],
+            "data": [
+                [
+                    5520
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "UnitsSold"
+            ],
+            "data": [
+                [
+                    5520
+                ]
+            ]
+        },
+        "message": "Sum of OrderQuantity for sales orders with order date in December 2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E04",
+        "category": "Sales",
+        "question": "What was the average order value in 2011?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.33,
+        "tokens": 2251,
+        "generated_sql": "SELECT SUM(f.SalesAmount) * 1.0 / NULLIF(COUNT(DISTINCT f.SalesOrderNumber),0) AS AverageOrderValue\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2011",
+        "reference_sql": "SELECT SUM(s.SalesAmount)/NULLIF(COUNT(DISTINCT s.SalesOrderNumber),0) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2011",
+        "expected_result": {
+            "columns": [
+                "SUM(s.SalesAmount)/NULLIF(COUNT(DISTINCT s.SalesOrderNumber),0)"
+            ],
+            "data": [
+                [
+                    3192.926863312275
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "AverageOrderValue"
+            ],
+            "data": [
+                [
+                    3192.9268633123
+                ]
+            ]
+        },
+        "message": "Average order value for orders with order date in 2011.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E05",
+        "category": "Sales",
+        "question": "Show monthly revenue in 2013. Return month number and revenue.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.3,
+        "tokens": 2253,
+        "generated_sql": "SELECT d.MonthNumberOfYear AS MonthNumber,\n       SUM(f.SalesAmount) AS Revenue\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2013\nGROUP BY d.MonthNumberOfYear\nORDER BY d.MonthNumberOfYear;",
+        "reference_sql": "SELECT d.MonthNumberOfYear,SUM(s.SalesAmount) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013 GROUP BY d.MonthNumberOfYear",
+        "expected_result": {
+            "columns": [
+                "MonthNumberOfYear",
+                "SUM(s.SalesAmount)"
+            ],
+            "data": [
+                [
+                    1,
+                    857689.9099999999
+                ],
+                [
+                    2,
+                    771348.74
+                ],
+                [
+                    3,
+                    1049907.39
+                ],
+                [
+                    4,
+                    1046022.77
+                ],
+                [
+                    5,
+                    1284592.93
+                ],
+                [
+                    6,
+                    1643177.78
+                ],
+                [
+                    7,
+                    1371675.81
+                ],
+                [
+                    8,
+                    1551065.56
+                ],
+                [
+                    9,
+                    1447495.69
+                ],
+                [
+                    10,
+                    1673293.41
+                ],
+                [
+                    11,
+                    1780920.06
+                ],
+                [
+                    12,
+                    1874360.29
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "MonthNumber",
+                "Revenue"
+            ],
+            "data": [
+                [
+                    1,
+                    857689.9099999999
+                ],
+                [
+                    2,
+                    771348.74
+                ],
+                [
+                    3,
+                    1049907.39
+                ],
+                [
+                    4,
+                    1046022.77
+                ],
+                [
+                    5,
+                    1284592.93
+                ],
+                [
+                    6,
+                    1643177.78
+                ],
+                [
+                    7,
+                    1371675.81
+                ],
+                [
+                    8,
+                    1551065.56
+                ],
+                [
+                    9,
+                    1447495.69
+                ],
+                [
+                    10,
+                    1673293.41
+                ],
+                [
+                    11,
+                    1780920.06
+                ],
+                [
+                    12,
+                    1874360.29
+                ]
+            ]
+        },
+        "message": "Monthly revenue for each month in 2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E06",
+        "category": "Sales",
+        "question": "Show unique orders by quarter in 2012. Return quarter number and order count.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.28,
+        "tokens": 2255,
+        "generated_sql": "SELECT d.CalendarQuarter AS QuarterNumber,\n       COUNT(DISTINCT f.SalesOrderNumber) AS OrderCount\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2012\nGROUP BY d.CalendarQuarter\nORDER BY d.CalendarQuarter;",
+        "reference_sql": "SELECT d.CalendarQuarter,COUNT(DISTINCT s.SalesOrderNumber) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2012 GROUP BY d.CalendarQuarter",
+        "expected_result": {
+            "columns": [
+                "CalendarQuarter",
+                "COUNT(DISTINCT s.SalesOrderNumber)"
+            ],
+            "data": [
+                [
+                    1,
+                    724
+                ],
+                [
+                    2,
+                    744
+                ],
+                [
+                    3,
+                    809
+                ],
+                [
+                    4,
+                    992
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "QuarterNumber",
+                "OrderCount"
+            ],
+            "data": [
+                [
+                    1,
+                    724
+                ],
+                [
+                    2,
+                    744
+                ],
+                [
+                    3,
+                    809
+                ],
+                [
+                    4,
+                    992
+                ]
+            ]
+        },
+        "message": "Counts of unique orders per quarter for 2012.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E07",
+        "category": "Sales",
+        "question": "What is the average number of units sold per order?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.56,
+        "tokens": 1187,
+        "generated_sql": "SELECT SUM(OrderQuantity) * 1.0 / NULLIF(COUNT(DISTINCT SalesOrderNumber),0) AS AvgUnitsPerOrder FROM FactInternetSales;",
+        "reference_sql": "SELECT 1.0*SUM(OrderQuantity)/NULLIF(COUNT(DISTINCT SalesOrderNumber),0) FROM FactInternetSales",
+        "expected_result": {
+            "columns": [
+                "1.0*SUM(OrderQuantity)/NULLIF(COUNT(DISTINCT SalesOrderNumber),0)"
+            ],
+            "data": [
+                [
+                    2.18366535305
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "AvgUnitsPerOrder"
+            ],
+            "data": [
+                [
+                    2.183665353
+                ]
+            ]
+        },
+        "message": "Average units sold per order calculated as total units divided by number of distinct orders.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E08",
+        "category": "Sales",
+        "question": "What was the total recorded sales tax in 2013?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.29,
+        "tokens": 2229,
+        "generated_sql": "SELECT SUM(f.TaxAmt) AS TotalTax2013\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2013;",
+        "reference_sql": "SELECT SUM(s.TaxAmt) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013",
+        "expected_result": {
+            "columns": [
+                "SUM(s.TaxAmt)"
+            ],
+            "data": [
+                [
+                    1308124.0272
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "TotalTax2013"
+            ],
+            "data": [
+                [
+                    1308124.0272
+                ]
+            ]
+        },
+        "message": "Summing TaxAmt for all internet sales orders with order dates in calendar year 2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E09",
+        "category": "Sales",
+        "question": "What are the total recorded freight charges?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.19,
+        "tokens": 2171,
+        "generated_sql": "SELECT SUM(Freight) AS TotalFreight FROM FactInternetSales;",
+        "reference_sql": "SELECT SUM(Freight) FROM FactInternetSales",
+        "expected_result": {
+            "columns": [
+                "SUM(Freight)"
+            ],
+            "data": [
+                [
+                    733969.6091
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "TotalFreight"
+            ],
+            "data": [
+                [
+                    733969.6091
+                ]
+            ]
+        },
+        "message": "Total recorded freight charges summed across all internet sales.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E10",
+        "category": "Sales",
+        "question": "Which month had the highest revenue in 2013? Return month number and revenue.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.58,
+        "tokens": 1263,
+        "generated_sql": "SELECT d.MonthNumberOfYear AS MonthNumber,\n       SUM(f.SalesAmount) AS Revenue\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2013\nGROUP BY d.MonthNumberOfYear\nORDER BY Revenue DESC\nLIMIT 1;",
+        "reference_sql": "SELECT d.MonthNumberOfYear,SUM(s.SalesAmount) AS revenue FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013 GROUP BY d.MonthNumberOfYear ORDER BY revenue DESC LIMIT 1",
+        "expected_result": {
+            "columns": [
+                "MonthNumberOfYear",
+                "revenue"
+            ],
+            "data": [
+                [
+                    12,
+                    1874360.29
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "MonthNumber",
+                "Revenue"
+            ],
+            "data": [
+                [
+                    12,
+                    1874360.29
+                ]
+            ]
+        },
+        "message": "Query returns the month number (1‑12) with the highest total revenue in 2013 and the corresponding revenue amount.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E11",
+        "category": "Profitability",
+        "question": "Vad var den totala bruttovinsten under 2012?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.68,
+        "tokens": 1252,
+        "generated_sql": "SELECT SUM(f.SalesAmount) - SUM(f.TotalProductCost) AS GrossProfit\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2012;",
+        "reference_sql": "SELECT SUM(s.SalesAmount-s.TotalProductCost) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2012",
+        "expected_result": {
+            "columns": [
+                "SUM(s.SalesAmount-s.TotalProductCost)"
+            ],
+            "data": [
+                [
+                    2428007.0259000002
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "GrossProfit"
+            ],
+            "data": [
+                [
+                    2428007.0259000002
+                ]
+            ]
+        },
+        "message": "Beräknar total bruttovinst för år 2012 genom att summera försäljningsbelopp och subtrahera totala produktkostnader för alla order med orderdatum under 2012.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E12",
+        "category": "Profitability",
+        "question": "What was the gross margin percentage in 2013?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.3,
+        "tokens": 2245,
+        "generated_sql": "SELECT 100.0 * (SUM(f.SalesAmount) - SUM(f.TotalProductCost)) / NULLIF(SUM(f.SalesAmount),0) AS GrossMarginPercentage FROM FactInternetSales f JOIN DimDate d ON f.OrderDateKey = d.DateKey WHERE d.CalendarYear = 2013;",
+        "reference_sql": "SELECT 100.0*SUM(s.SalesAmount-s.TotalProductCost)/NULLIF(SUM(s.SalesAmount),0) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013",
+        "expected_result": {
+            "columns": [
+                "100.0*SUM(s.SalesAmount-s.TotalProductCost)/NULLIF(SUM(s.SalesAmount),0)"
+            ],
+            "data": [
+                [
+                    41.374737137005
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "GrossMarginPercentage"
+            ],
+            "data": [
+                [
+                    41.374737137
+                ]
+            ]
+        },
+        "message": "Gross margin percentage for the year 2013 based on order dates.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E13",
+        "category": "Profitability",
+        "question": "What were total product costs in Q1 2013?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.31,
+        "tokens": 2247,
+        "generated_sql": "SELECT SUM(fis.TotalProductCost) AS TotalProductCost_Q1_2013\nFROM FactInternetSales fis\nJOIN DimDate d ON fis.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2013 AND d.CalendarQuarter = 1;",
+        "reference_sql": "SELECT SUM(s.TotalProductCost) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013 AND d.CalendarQuarter=1",
+        "expected_result": {
+            "columns": [
+                "SUM(s.TotalProductCost)"
+            ],
+            "data": [
+                [
+                    1568899.1778
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "TotalProductCost_Q1_2013"
+            ],
+            "data": [
+                [
+                    1568899.1778
+                ]
+            ]
+        },
+        "message": "Aggregates total product cost for Q1 2013 using order dates.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E14",
+        "category": "Profitability",
+        "question": "Show gross profit by product category in 2013. Return category name and gross profit.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.41,
+        "tokens": 2331,
+        "generated_sql": "SELECT pc.EnglishProductCategoryName AS CategoryName,\n       SUM(fis.SalesAmount) - SUM(fis.TotalProductCost) AS GrossProfit\nFROM FactInternetSales fis\nJOIN DimDate d ON fis.OrderDateKey = d.DateKey\nJOIN DimProduct p ON fis.ProductKey = p.ProductKey\nJOIN DimProductSubcategory ps ON p.ProductSubcategoryKey = ps.ProductSubcategoryKey\nJOIN DimProductCategory pc ON ps.ProductCategoryKey = pc.ProductCategoryKey\nWHERE d.CalendarYear = 2013\nGROUP BY pc.EnglishProductCategoryName\nORDER BY GrossProfit DESC;",
+        "reference_sql": "SELECT c.EnglishProductCategoryName,SUM(s.SalesAmount-s.TotalProductCost) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey JOIN DimProduct p ON s.ProductKey=p.ProductKey JOIN DimProductSubcategory sc ON p.ProductSubcategoryKey=sc.ProductSubcategoryKey JOIN DimProductCategory c ON sc.ProductCategoryKey=c.ProductCategoryKey WHERE d.CalendarYear=2013 GROUP BY c.EnglishProductCategoryName",
+        "expected_result": {
+            "columns": [
+                "EnglishProductCategoryName",
+                "SUM(s.SalesAmount-s.TotalProductCost)"
+            ],
+            "data": [
+                [
+                    "Accessories",
+                    418318.0851
+                ],
+                [
+                    "Bikes",
+                    6217430.0344
+                ],
+                [
+                    "Clothing",
+                    129662.8515
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "CategoryName",
+                "GrossProfit"
+            ],
+            "data": [
+                [
+                    "Bikes",
+                    6217430.034399999
+                ],
+                [
+                    "Accessories",
+                    418318.0851
+                ],
+                [
+                    "Clothing",
+                    129662.8515
+                ]
+            ]
+        },
+        "message": "Query returns each product category's gross profit for the year 2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E15",
+        "category": "Profitability",
+        "question": "What is the total gross profit from the United States sales territory country?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.29,
+        "tokens": 2250,
+        "generated_sql": "SELECT SUM(f.SalesAmount) - SUM(f.TotalProductCost) AS GrossProfit\nFROM FactInternetSales f\nJOIN DimSalesTerritory st ON f.SalesTerritoryKey = st.SalesTerritoryKey\nWHERE st.SalesTerritoryCountry = 'United States'",
+        "reference_sql": "SELECT SUM(s.SalesAmount-s.TotalProductCost) FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey=t.SalesTerritoryKey WHERE t.SalesTerritoryCountry='United States'",
+        "expected_result": {
+            "columns": [
+                "SUM(s.SalesAmount-s.TotalProductCost)"
+            ],
+            "data": [
+                [
+                    3900980.8027
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "GrossProfit"
+            ],
+            "data": [
+                [
+                    3900980.802700001
+                ]
+            ]
+        },
+        "message": "Calculates total gross profit for sales where the territory country is United States.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E16",
+        "category": "Profitability",
+        "question": "What is the overall gross margin percentage for Australia as a sales territory country?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.37,
+        "tokens": 2301,
+        "generated_sql": "SELECT 100.0 * (SUM(f.SalesAmount) - SUM(f.TotalProductCost)) / NULLIF(SUM(f.SalesAmount),0) AS GrossMarginPercentage FROM FactInternetSales f JOIN DimSalesTerritory t ON f.SalesTerritoryKey = t.SalesTerritoryKey WHERE t.SalesTerritoryCountry = 'Australia' AND f.OrderDateKey BETWEEN (SELECT DateKey FROM DimDate WHERE FullDateAlternateKey = '2010-12-29') AND (SELECT DateKey FROM DimDate WHERE FullDateAlternateKey = '2014-01-28')",
+        "reference_sql": "SELECT 100.0*SUM(s.SalesAmount-s.TotalProductCost)/NULLIF(SUM(s.SalesAmount),0) FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey=t.SalesTerritoryKey WHERE t.SalesTerritoryCountry='Australia'",
+        "expected_result": {
+            "columns": [
+                "100.0*SUM(s.SalesAmount-s.TotalProductCost)/NULLIF(SUM(s.SalesAmount),0)"
+            ],
+            "data": [
+                [
+                    40.678234616228
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "GrossMarginPercentage"
+            ],
+            "data": [
+                [
+                    40.6782346162
+                ]
+            ]
+        },
+        "message": "Calculates gross margin % for sales in Australia within the reporting period.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E17",
+        "category": "Profitability",
+        "question": "Which sold product category has the highest overall gross margin percentage? Return category name and gross margin percentage.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.71,
+        "tokens": 2561,
+        "generated_sql": "SELECT c.EnglishProductCategoryName AS Category,\n       100.0 * (SUM(f.SalesAmount) - SUM(f.TotalProductCost)) / NULLIF(SUM(f.SalesAmount), 0) AS GrossMarginPct\nFROM FactInternetSales f\nJOIN DimProduct p ON f.ProductKey = p.ProductKey\nJOIN DimProductSubcategory s ON p.ProductSubcategoryKey = s.ProductSubcategoryKey\nJOIN DimProductCategory c ON s.ProductCategoryKey = c.ProductCategoryKey\nWHERE f.OrderDateKey BETWEEN (\n        SELECT MIN(DateKey) FROM DimDate WHERE FullDateAlternateKey >= '2010-12-29'\n      ) AND (\n        SELECT MAX(DateKey) FROM DimDate WHERE FullDateAlternateKey <= '2014-01-28'\n      )\nGROUP BY c.ProductCategoryKey, c.EnglishProductCategoryName\nORDER BY GrossMarginPct DESC\nLIMIT 1;",
+        "reference_sql": "SELECT c.EnglishProductCategoryName,100.0*SUM(s.SalesAmount-s.TotalProductCost)/NULLIF(SUM(s.SalesAmount),0) AS margin FROM FactInternetSales s JOIN DimProduct p ON s.ProductKey=p.ProductKey JOIN DimProductSubcategory sc ON p.ProductSubcategoryKey=sc.ProductSubcategoryKey JOIN DimProductCategory c ON sc.ProductCategoryKey=c.ProductCategoryKey GROUP BY c.EnglishProductCategoryName ORDER BY margin DESC LIMIT 1",
+        "expected_result": {
+            "columns": [
+                "EnglishProductCategoryName",
+                "margin"
+            ],
+            "data": [
+                [
+                    "Accessories",
+                    62.599833486491
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Category",
+                "GrossMarginPct"
+            ],
+            "data": [
+                [
+                    "Accessories",
+                    62.5998334865
+                ]
+            ]
+        },
+        "message": "Returns the product category with the highest overall gross margin percentage within the reporting period.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E18",
+        "category": "Profitability",
+        "question": "Show annual gross profit for 2011, 2012 and 2013. Return year and gross profit.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.41,
+        "tokens": 2319,
+        "generated_sql": "SELECT d.CalendarYear AS Year,\n       SUM(f.SalesAmount) - SUM(f.TotalProductCost) AS GrossProfit\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear IN (2011, 2012, 2013)\n  AND d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'\nGROUP BY d.CalendarYear\nORDER BY d.CalendarYear;",
+        "reference_sql": "SELECT d.CalendarYear,SUM(s.SalesAmount-s.TotalProductCost) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear BETWEEN 2011 AND 2013 GROUP BY d.CalendarYear",
+        "expected_result": {
+            "columns": [
+                "CalendarYear",
+                "SUM(s.SalesAmount-s.TotalProductCost)"
+            ],
+            "data": [
+                [
+                    2011,
+                    2844063.7381
+                ],
+                [
+                    2012,
+                    2428007.0259000002
+                ],
+                [
+                    2013,
+                    6765410.971
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Year",
+                "GrossProfit"
+            ],
+            "data": [
+                [
+                    2011,
+                    2844063.7381000007
+                ],
+                [
+                    2012,
+                    2428007.0259000002
+                ],
+                [
+                    2013,
+                    6765410.971000001
+                ]
+            ]
+        },
+        "message": "Aggregates gross profit per calendar year for 2011‑2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E19",
+        "category": "Profitability",
+        "question": "Show gross margin percentage by sales territory country in 2013. Return country and gross margin percentage.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.4,
+        "tokens": 1290,
+        "generated_sql": "SELECT st.SalesTerritoryCountry AS Country,\n       100.0 * (SUM(fis.SalesAmount) - SUM(fis.TotalProductCost)) / NULLIF(SUM(fis.SalesAmount),0) AS GrossMarginPercentage\nFROM FactInternetSales fis\nJOIN DimSalesTerritory st ON fis.SalesTerritoryKey = st.SalesTerritoryKey\nJOIN DimDate d ON fis.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2013\nGROUP BY st.SalesTerritoryCountry;",
+        "reference_sql": "SELECT t.SalesTerritoryCountry,100.0*SUM(s.SalesAmount-s.TotalProductCost)/NULLIF(SUM(s.SalesAmount),0) FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey=t.SalesTerritoryKey JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013 GROUP BY t.SalesTerritoryCountry",
+        "expected_result": {
+            "columns": [
+                "SalesTerritoryCountry",
+                "100.0*SUM(s.SalesAmount-s.TotalProductCost)/NULLIF(SUM(s.SalesAmount),0)"
+            ],
+            "data": [
+                [
+                    "Australia",
+                    40.144007971824
+                ],
+                [
+                    "Canada",
+                    43.180137038067
+                ],
+                [
+                    "France",
+                    41.353301147321
+                ],
+                [
+                    "Germany",
+                    41.316178940048
+                ],
+                [
+                    "United Kingdom",
+                    41.163586246448
+                ],
+                [
+                    "United States",
+                    42.100866116019
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Country",
+                "GrossMarginPercentage"
+            ],
+            "data": [
+                [
+                    "Australia",
+                    40.1440079718
+                ],
+                [
+                    "Canada",
+                    43.1801370381
+                ],
+                [
+                    "France",
+                    41.3533011473
+                ],
+                [
+                    "Germany",
+                    41.31617894
+                ],
+                [
+                    "United Kingdom",
+                    41.1635862464
+                ],
+                [
+                    "United States",
+                    42.100866116
+                ]
+            ]
+        },
+        "message": "Gross margin percentage calculated for each sales territory country for the year 2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E20",
+        "category": "Profitability",
+        "question": "How much did total gross profit increase in USD from 2012 to 2013?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.41,
+        "tokens": 2358,
+        "generated_sql": "SELECT (SUM(CASE WHEN d.CalendarYear = 2013 THEN f.SalesAmount ELSE 0 END) - SUM(CASE WHEN d.CalendarYear = 2013 THEN f.TotalProductCost ELSE 0 END))\n       - (SUM(CASE WHEN d.CalendarYear = 2012 THEN f.SalesAmount ELSE 0 END) - SUM(CASE WHEN d.CalendarYear = 2012 THEN f.TotalProductCost ELSE 0 END))\n       AS GrossProfitIncreaseUSD\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear IN (2012, 2013);",
+        "reference_sql": "SELECT SUM(CASE WHEN d.CalendarYear=2013 THEN s.SalesAmount-s.TotalProductCost ELSE 0 END)-SUM(CASE WHEN d.CalendarYear=2012 THEN s.SalesAmount-s.TotalProductCost ELSE 0 END) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey",
+        "expected_result": {
+            "columns": [
+                "SUM(CASE WHEN d.CalendarYear=2013 THEN s.SalesAmount-s.TotalProductCost ELSE 0 END)-SUM(CASE WHEN d.CalendarYear=2012 THEN s.SalesAmount-s.TotalProductCost ELSE 0 END)"
+            ],
+            "data": [
+                [
+                    4337403.9451
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "GrossProfitIncreaseUSD"
+            ],
+            "data": [
+                [
+                    4337403.9451
+                ]
+            ]
+        },
+        "message": "Calculates the increase in gross profit (Revenue minus Product Cost) from 2012 to 2013 in USD.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E21",
+        "category": "Products",
+        "question": "How many distinct product keys have been sold?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.22,
+        "tokens": 1920,
+        "generated_sql": "SELECT COUNT(DISTINCT ProductKey) AS DistinctProductKeys FROM FactInternetSales;",
+        "reference_sql": "SELECT COUNT(DISTINCT ProductKey) FROM FactInternetSales",
+        "expected_result": {
+            "columns": [
+                "COUNT(DISTINCT ProductKey)"
+            ],
+            "data": [
+                [
+                    158
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "DistinctProductKeys"
+            ],
+            "data": [
+                [
+                    158
+                ]
+            ]
+        },
+        "message": "Counts the number of unique products sold in internet sales.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E22",
+        "category": "Products",
+        "question": "Show the top three product categories by units sold. Return category name and units sold in descending order.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.44,
+        "tokens": 2364,
+        "generated_sql": "SELECT pc.EnglishProductCategoryName AS CategoryName,\n       SUM(fis.OrderQuantity) AS UnitsSold\nFROM FactInternetSales fis\nJOIN DimProduct p ON fis.ProductKey = p.ProductKey\nJOIN DimProductSubcategory ps ON p.ProductSubcategoryKey = ps.ProductSubcategoryKey\nJOIN DimProductCategory pc ON ps.ProductCategoryKey = pc.ProductCategoryKey\nJOIN DimDate d ON fis.OrderDateKey = d.DateKey\nWHERE d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'\nGROUP BY pc.EnglishProductCategoryName\nORDER BY UnitsSold DESC\nLIMIT 3;",
+        "reference_sql": "SELECT c.EnglishProductCategoryName,SUM(s.OrderQuantity) AS units FROM FactInternetSales s JOIN DimProduct p ON s.ProductKey=p.ProductKey JOIN DimProductSubcategory sc ON p.ProductSubcategoryKey=sc.ProductSubcategoryKey JOIN DimProductCategory c ON sc.ProductCategoryKey=c.ProductCategoryKey GROUP BY c.EnglishProductCategoryName ORDER BY units DESC LIMIT 3",
+        "expected_result": {
+            "columns": [
+                "EnglishProductCategoryName",
+                "units"
+            ],
+            "data": [
+                [
+                    "Accessories",
+                    36092
+                ],
+                [
+                    "Bikes",
+                    15205
+                ],
+                [
+                    "Clothing",
+                    9101
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "CategoryName",
+                "UnitsSold"
+            ],
+            "data": [
+                [
+                    "Accessories",
+                    36092
+                ],
+                [
+                    "Bikes",
+                    15205
+                ],
+                [
+                    "Clothing",
+                    9101
+                ]
+            ]
+        },
+        "message": "Top three product categories by total units sold within the reporting period.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E23",
+        "category": "Products",
+        "question": "What was the revenue from Road Bikes in 2013? Use the product subcategory.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.34,
+        "tokens": 2292,
+        "generated_sql": "SELECT SUM(f.SalesAmount) AS Revenue\nFROM FactInternetSales f\nJOIN DimProduct p ON f.ProductKey = p.ProductKey\nJOIN DimProductSubcategory ps ON p.ProductSubcategoryKey = ps.ProductSubcategoryKey\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE ps.EnglishProductSubcategoryName = 'Road Bikes'\n  AND d.CalendarYear = 2013;",
+        "reference_sql": "SELECT SUM(s.SalesAmount) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey JOIN DimProduct p ON s.ProductKey=p.ProductKey JOIN DimProductSubcategory sc ON p.ProductSubcategoryKey=sc.ProductSubcategoryKey WHERE d.CalendarYear=2013 AND sc.EnglishProductSubcategoryName='Road Bikes'",
+        "expected_result": {
+            "columns": [
+                "SUM(s.SalesAmount)"
+            ],
+            "data": [
+                [
+                    5196092.9
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Revenue"
+            ],
+            "data": [
+                [
+                    5196092.9
+                ]
+            ]
+        },
+        "message": "Revenue for Road Bikes subcategory in 2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E24",
+        "category": "Products",
+        "question": "Show the five product subcategories with the highest revenue. Return subcategory and revenue in descending order.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.34,
+        "tokens": 2268,
+        "generated_sql": "SELECT dps.EnglishProductSubcategoryName AS Subcategory,\n       SUM(fis.SalesAmount) AS Revenue\nFROM FactInternetSales fis\nJOIN DimProduct dp ON fis.ProductKey = dp.ProductKey\nJOIN DimProductSubcategory dps ON dp.ProductSubcategoryKey = dps.ProductSubcategoryKey\nGROUP BY dps.EnglishProductSubcategoryName\nORDER BY Revenue DESC\nLIMIT 5;",
+        "reference_sql": "SELECT sc.EnglishProductSubcategoryName,SUM(s.SalesAmount) AS revenue FROM FactInternetSales s JOIN DimProduct p ON s.ProductKey=p.ProductKey JOIN DimProductSubcategory sc ON p.ProductSubcategoryKey=sc.ProductSubcategoryKey GROUP BY sc.EnglishProductSubcategoryName ORDER BY revenue DESC LIMIT 5",
+        "expected_result": {
+            "columns": [
+                "EnglishProductSubcategoryName",
+                "revenue"
+            ],
+            "data": [
+                [
+                    "Road Bikes",
+                    14520584.0363
+                ],
+                [
+                    "Mountain Bikes",
+                    9952759.564399999
+                ],
+                [
+                    "Touring Bikes",
+                    3844801.0500000003
+                ],
+                [
+                    "Tires and Tubes",
+                    245529.32
+                ],
+                [
+                    "Helmets",
+                    225335.6
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Subcategory",
+                "Revenue"
+            ],
+            "data": [
+                [
+                    "Road Bikes",
+                    14520584.0363
+                ],
+                [
+                    "Mountain Bikes",
+                    9952759.564399999
+                ],
+                [
+                    "Touring Bikes",
+                    3844801.0500000003
+                ],
+                [
+                    "Tires and Tubes",
+                    245529.32
+                ],
+                [
+                    "Helmets",
+                    225335.6
+                ]
+            ]
+        },
+        "message": "Top five product subcategories by revenue.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E25",
+        "category": "Products",
+        "question": "What is the unweighted average list price of distinct product records that have been sold?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.3,
+        "tokens": 2262,
+        "generated_sql": "SELECT AVG(p.ListPrice) AS AvgListPrice\nFROM (SELECT DISTINCT ProductKey FROM FactInternetSales) AS sold\nJOIN DimProduct p ON sold.ProductKey = p.ProductKey;",
+        "reference_sql": "SELECT AVG(ListPrice) FROM DimProduct WHERE ProductKey IN (SELECT DISTINCT ProductKey FROM FactInternetSales)",
+        "expected_result": {
+            "columns": [
+                "AVG(ListPrice)"
+            ],
+            "data": [
+                [
+                    1142.963998734177
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "AvgListPrice"
+            ],
+            "data": [
+                [
+                    1142.9639987342
+                ]
+            ]
+        },
+        "message": "Calculates the unweighted average ListPrice of distinct products that have at least one sale.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E26",
+        "category": "Customers",
+        "question": "How many unique customers purchased products in 2012?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.3,
+        "tokens": 2225,
+        "generated_sql": "SELECT COUNT(DISTINCT f.CustomerKey) AS Customers_2012\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2012;",
+        "reference_sql": "SELECT COUNT(DISTINCT s.CustomerKey) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2012",
+        "expected_result": {
+            "columns": [
+                "COUNT(DISTINCT s.CustomerKey)"
+            ],
+            "data": [
+                [
+                    3255
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Customers_2012"
+            ],
+            "data": [
+                [
+                    3255
+                ]
+            ]
+        },
+        "message": "Counts unique customers with orders in 2012.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E27",
+        "category": "Customers",
+        "question": "How many customers placed at least two distinct orders across the entire dataset?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.41,
+        "tokens": 1945,
+        "generated_sql": "SELECT COUNT(*) AS CustomersWithAtLeastTwoOrders FROM (SELECT CustomerKey FROM FactInternetSales GROUP BY CustomerKey HAVING COUNT(DISTINCT SalesOrderNumber) >= 2) sub;",
+        "reference_sql": "SELECT COUNT(*) FROM (SELECT CustomerKey FROM FactInternetSales GROUP BY CustomerKey HAVING COUNT(DISTINCT SalesOrderNumber)>=2) AS repeat_customers",
+        "expected_result": {
+            "columns": [
+                "COUNT(*)"
+            ],
+            "data": [
+                [
+                    6865
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "CustomersWithAtLeastTwoOrders"
+            ],
+            "data": [
+                [
+                    6865
+                ]
+            ]
+        },
+        "message": "Counts customers who placed two or more distinct orders.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E28",
+        "category": "Customers",
+        "question": "Show unique purchasing customers by occupation in 2013. Return occupation and customer count.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.45,
+        "tokens": 2355,
+        "generated_sql": "SELECT c.EnglishOccupation AS Occupation,\n       COUNT(DISTINCT c.CustomerKey) AS CustomerCount\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nJOIN DimCustomer c ON f.CustomerKey = c.CustomerKey\nWHERE d.CalendarYear = 2013\nGROUP BY c.EnglishOccupation;",
+        "reference_sql": "SELECT c.EnglishOccupation,COUNT(DISTINCT s.CustomerKey) FROM FactInternetSales s JOIN DimCustomer c ON s.CustomerKey=c.CustomerKey JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013 GROUP BY c.EnglishOccupation",
+        "expected_result": {
+            "columns": [
+                "EnglishOccupation",
+                "COUNT(DISTINCT s.CustomerKey)"
+            ],
+            "data": [
+                [
+                    "Clerical",
+                    2754
+                ],
+                [
+                    "Management",
+                    2975
+                ],
+                [
+                    "Manual",
+                    2282
+                ],
+                [
+                    "Professional",
+                    5230
+                ],
+                [
+                    "Skilled Manual",
+                    4188
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Occupation",
+                "CustomerCount"
+            ],
+            "data": [
+                [
+                    "Clerical",
+                    2754
+                ],
+                [
+                    "Management",
+                    2975
+                ],
+                [
+                    "Manual",
+                    2282
+                ],
+                [
+                    "Professional",
+                    5230
+                ],
+                [
+                    "Skilled Manual",
+                    4188
+                ]
+            ]
+        },
+        "message": "Counts unique customers who made purchases in 2013, grouped by their occupation.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E29",
+        "category": "Customers",
+        "question": "Which five customer keys generated the most gross profit? Return customer key and gross profit in descending order, using customer key ascending to break ties.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.51,
+        "tokens": 2360,
+        "generated_sql": "SELECT f.CustomerKey,\n       SUM(f.SalesAmount) - SUM(f.TotalProductCost) AS GrossProfit\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'\nGROUP BY f.CustomerKey\nORDER BY GrossProfit DESC, f.CustomerKey ASC\nLIMIT 5;",
+        "reference_sql": "SELECT CustomerKey,SUM(SalesAmount-TotalProductCost) AS profit FROM FactInternetSales GROUP BY CustomerKey ORDER BY profit DESC,CustomerKey ASC LIMIT 5",
+        "expected_result": {
+            "columns": [
+                "CustomerKey",
+                "profit"
+            ],
+            "data": [
+                [
+                    12132,
+                    5273.81
+                ],
+                [
+                    12308,
+                    5254.6
+                ],
+                [
+                    12301,
+                    5250.420700000001
+                ],
+                [
+                    12300,
+                    5237.239100000001
+                ],
+                [
+                    12131,
+                    5232.0226
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "CustomerKey",
+                "GrossProfit"
+            ],
+            "data": [
+                [
+                    12132,
+                    5273.81
+                ],
+                [
+                    12308,
+                    5254.6
+                ],
+                [
+                    12301,
+                    5250.4207
+                ],
+                [
+                    12300,
+                    5237.2391
+                ],
+                [
+                    12131,
+                    5232.0226
+                ]
+            ]
+        },
+        "message": "Top 5 customers by gross profit within the reporting period.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E30",
+        "category": "Customers",
+        "question": "What percentage of unique purchasing customers reside in Germany? Use customer geography, not sales territory.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.46,
+        "tokens": 2360,
+        "generated_sql": "SELECT 100.0 * COUNT(DISTINCT CASE WHEN g.EnglishCountryRegionName = 'Germany' THEN c.CustomerKey END) / NULLIF(COUNT(DISTINCT c.CustomerKey), 0) AS pct_customers_in_germany\nFROM FactInternetSales f\nJOIN DimCustomer c ON f.CustomerKey = c.CustomerKey\nJOIN DimGeography g ON c.GeographyKey = g.GeographyKey\nWHERE f.OrderDateKey BETWEEN (SELECT DateKey FROM DimDate WHERE FullDateAlternateKey = '2010-12-29')\n  AND (SELECT DateKey FROM DimDate WHERE FullDateAlternateKey = '2014-01-28');",
+        "reference_sql": "SELECT 100.0*COUNT(DISTINCT CASE WHEN g.EnglishCountryRegionName='Germany' THEN s.CustomerKey END)/NULLIF(COUNT(DISTINCT s.CustomerKey),0) FROM FactInternetSales s JOIN DimCustomer c ON s.CustomerKey=c.CustomerKey JOIN DimGeography g ON c.GeographyKey=g.GeographyKey",
+        "expected_result": {
+            "columns": [
+                "100.0*COUNT(DISTINCT CASE WHEN g.EnglishCountryRegionName='Germany' THEN s.CustomerKey END)/NULLIF(COUNT(DISTINCT s.CustomerKey),0)"
+            ],
+            "data": [
+                [
+                    9.629950227224
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "pct_customers_in_germany"
+            ],
+            "data": [
+                [
+                    9.6299502272
+                ]
+            ]
+        },
+        "message": "Calculates the percentage of distinct purchasing customers whose residence country is Germany.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E31",
+        "category": "Markets",
+        "question": "What was revenue in the United Kingdom sales territory country in 2012?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.34,
+        "tokens": 2300,
+        "generated_sql": "SELECT SUM(f.SalesAmount) AS Revenue\nFROM FactInternetSales f\nJOIN DimSalesTerritory st ON f.SalesTerritoryKey = st.SalesTerritoryKey\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE st.SalesTerritoryCountry = 'United Kingdom'\n  AND d.CalendarYear = 2012\n  AND d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28';",
+        "reference_sql": "SELECT SUM(s.SalesAmount) FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey=t.SalesTerritoryKey JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE t.SalesTerritoryCountry='United Kingdom' AND d.CalendarYear=2012",
+        "expected_result": {
+            "columns": [
+                "SUM(s.SalesAmount)"
+            ],
+            "data": [
+                [
+                    712700.9641
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Revenue"
+            ],
+            "data": [
+                [
+                    712700.9641
+                ]
+            ]
+        },
+        "message": "Total revenue for the United Kingdom sales territory in calendar year 2012.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E32",
+        "category": "Markets",
+        "question": "Show distinct orders by sales territory group. Return territory group and order count.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.43,
+        "tokens": 2312,
+        "generated_sql": "SELECT dst.SalesTerritoryGroup AS TerritoryGroup,\n       COUNT(DISTINCT fis.SalesOrderNumber) AS OrderCount\nFROM FactInternetSales fis\nJOIN DimSalesTerritory dst ON fis.SalesTerritoryKey = dst.SalesTerritoryKey\nJOIN DimDate d ON fis.OrderDateKey = d.DateKey\nWHERE d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'\nGROUP BY dst.SalesTerritoryGroup;",
+        "reference_sql": "SELECT t.SalesTerritoryGroup,COUNT(DISTINCT s.SalesOrderNumber) FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey=t.SalesTerritoryKey GROUP BY t.SalesTerritoryGroup",
+        "expected_result": {
+            "columns": [
+                "SalesTerritoryGroup",
+                "COUNT(DISTINCT s.SalesOrderNumber)"
+            ],
+            "data": [
+                [
+                    "Europe",
+                    7999
+                ],
+                [
+                    "North America",
+                    12942
+                ],
+                [
+                    "Pacific",
+                    6718
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "TerritoryGroup",
+                "OrderCount"
+            ],
+            "data": [
+                [
+                    "Europe",
+                    7999
+                ],
+                [
+                    "North America",
+                    12942
+                ],
+                [
+                    "Pacific",
+                    6718
+                ]
+            ]
+        },
+        "message": "Counts distinct orders per sales territory group within the reporting period.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E33",
+        "category": "Markets",
+        "question": "Which three sales territory countries sold the most units in 2013? Return country and units sold in descending order.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.36,
+        "tokens": 2293,
+        "generated_sql": "SELECT st.SalesTerritoryCountry AS Country,\n       SUM(fis.OrderQuantity) AS UnitsSold\nFROM FactInternetSales fis\nJOIN DimDate d ON fis.OrderDateKey = d.DateKey\nJOIN DimSalesTerritory st ON fis.SalesTerritoryKey = st.SalesTerritoryKey\nWHERE d.CalendarYear = 2013\nGROUP BY st.SalesTerritoryCountry\nORDER BY UnitsSold DESC\nLIMIT 3;",
+        "reference_sql": "SELECT t.SalesTerritoryCountry,SUM(s.OrderQuantity) AS units FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey=t.SalesTerritoryKey JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013 GROUP BY t.SalesTerritoryCountry ORDER BY units DESC LIMIT 3",
+        "expected_result": {
+            "columns": [
+                "SalesTerritoryCountry",
+                "units"
+            ],
+            "data": [
+                [
+                    "United States",
+                    18932
+                ],
+                [
+                    "Australia",
+                    11054
+                ],
+                [
+                    "Canada",
+                    6863
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Country",
+                "UnitsSold"
+            ],
+            "data": [
+                [
+                    "United States",
+                    18932
+                ],
+                [
+                    "Australia",
+                    11054
+                ],
+                [
+                    "Canada",
+                    6863
+                ]
+            ]
+        },
+        "message": "Aggregates units sold per sales territory country for 2013 and returns the top three.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E34",
+        "category": "Markets",
+        "question": "What percentage of total revenue comes from the Canada sales territory country?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.32,
+        "tokens": 2257,
+        "generated_sql": "SELECT 100.0 * SUM(CASE WHEN st.SalesTerritoryCountry = 'Canada' THEN f.SalesAmount ELSE 0 END) / NULLIF(SUM(f.SalesAmount),0) AS CanadaRevenuePct\nFROM FactInternetSales f\nJOIN DimSalesTerritory st ON f.SalesTerritoryKey = st.SalesTerritoryKey;",
+        "reference_sql": "SELECT 100.0*SUM(CASE WHEN t.SalesTerritoryCountry='Canada' THEN s.SalesAmount ELSE 0 END)/NULLIF(SUM(s.SalesAmount),0) FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey=t.SalesTerritoryKey",
+        "expected_result": {
+            "columns": [
+                "100.0*SUM(CASE WHEN t.SalesTerritoryCountry='Canada' THEN s.SalesAmount ELSE 0 END)/NULLIF(SUM(s.SalesAmount),0)"
+            ],
+            "data": [
+                [
+                    6.736832341702
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "CanadaRevenuePct"
+            ],
+            "data": [
+                [
+                    6.7368323417
+                ]
+            ]
+        },
+        "message": "Calculates the share of revenue from the Canada sales territory as a percentage of total revenue.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E35",
+        "category": "Markets",
+        "question": "How many distinct customer countries had purchasing customers in 2013? Use customer geography.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.35,
+        "tokens": 2270,
+        "generated_sql": "SELECT COUNT(DISTINCT g.EnglishCountryRegionName) AS DistinctCustomerCountries\nFROM FactInternetSales f\nJOIN DimCustomer c ON f.CustomerKey = c.CustomerKey\nJOIN DimGeography g ON c.GeographyKey = g.GeographyKey\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2013;",
+        "reference_sql": "SELECT COUNT(DISTINCT g.EnglishCountryRegionName) FROM FactInternetSales s JOIN DimCustomer c ON s.CustomerKey=c.CustomerKey JOIN DimGeography g ON c.GeographyKey=g.GeographyKey JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear=2013",
+        "expected_result": {
+            "columns": [
+                "COUNT(DISTINCT g.EnglishCountryRegionName)"
+            ],
+            "data": [
+                [
+                    6
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "DistinctCustomerCountries"
+            ],
+            "data": [
+                [
+                    6
+                ]
+            ]
+        },
+        "message": "Counts distinct customer countries for orders placed in 2013 using customer geography.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E36",
+        "category": "Advanced",
+        "question": "What was the year-over-year revenue growth percentage from 2012 to 2013?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "fail",
+        "response_time": 0.49,
+        "tokens": 2406,
+        "generated_sql": "WITH yearly_revenue AS (\n    SELECT d.CalendarYear AS yr,\n           SUM(f.SalesAmount) AS revenue\n    FROM FactInternetSales f\n    JOIN DimDate d ON f.OrderDateKey = d.DateKey\n    WHERE d.CalendarYear IN (2012, 2013)\n      AND d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'\n    GROUP BY d.CalendarYear\n)\nSELECT\n    r2013.revenue AS revenue_2013,\n    r2012.revenue AS revenue_2012,\n    CASE WHEN r2012.revenue = 0 THEN NULL\n         ELSE 100.0 * (r2013.revenue - r2012.revenue) / r2012.revenue END AS yoy_growth_percent\nFROM yearly_revenue r2012\nJOIN yearly_revenue r2013 ON r2013.yr = 2013\nWHERE r2012.yr = 2012;",
+        "reference_sql": "WITH annual AS (SELECT d.CalendarYear,SUM(s.SalesAmount) AS revenue FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey WHERE d.CalendarYear IN (2012,2013) GROUP BY d.CalendarYear) SELECT 100.0*((SELECT revenue FROM annual WHERE CalendarYear=2013)-(SELECT revenue FROM annual WHERE CalendarYear=2012))/NULLIF((SELECT revenue FROM annual WHERE CalendarYear=2012),0)",
+        "expected_result": {
+            "columns": [
+                "100.0*((SELECT revenue FROM annual WHERE CalendarYear=2013)-(SELECT revenue FROM annual WHERE CalendarYear=2012))/NULLIF((SELECT revenue FROM annual WHERE CalendarYear=2012),0)"
+            ],
+            "data": [
+                [
+                    179.873201106849
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "revenue_2013",
+                "revenue_2012",
+                "yoy_growth_percent"
+            ],
+            "data": [
+                [
+                    16351550.34,
+                    5842485.1952,
+                    179.8732011068
+                ]
+            ]
+        },
+        "message": "Calculates revenue for 2012 and 2013 and returns the YoY growth percentage.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E37",
+        "category": "Advanced",
+        "question": "What percentage of total gross profit in 2013 came from the Bikes product category?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.65,
+        "tokens": 2536,
+        "generated_sql": "SELECT 100.0 * SUM(f.SalesAmount - f.TotalProductCost) / NULLIF((SELECT SUM(f2.SalesAmount - f2.TotalProductCost) FROM FactInternetSales f2 JOIN DimDate d2 ON f2.OrderDateKey = d2.DateKey WHERE d2.CalendarYear = 2013), 0) AS Percentage\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nJOIN DimProduct p ON f.ProductKey = p.ProductKey\nJOIN DimProductSubcategory ps ON p.ProductSubcategoryKey = ps.ProductSubcategoryKey\nJOIN DimProductCategory pc ON ps.ProductCategoryKey = pc.ProductCategoryKey\nWHERE d.CalendarYear = 2013\n  AND pc.EnglishProductCategoryName = 'Bikes';",
+        "reference_sql": "SELECT 100.0*SUM(CASE WHEN c.EnglishProductCategoryName='Bikes' THEN s.SalesAmount-s.TotalProductCost ELSE 0 END)/NULLIF(SUM(s.SalesAmount-s.TotalProductCost),0) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey=d.DateKey JOIN DimProduct p ON s.ProductKey=p.ProductKey JOIN DimProductSubcategory sc ON p.ProductSubcategoryKey=sc.ProductSubcategoryKey JOIN DimProductCategory c ON sc.ProductCategoryKey=c.ProductCategoryKey WHERE d.CalendarYear=2013",
+        "expected_result": {
+            "columns": [
+                "100.0*SUM(CASE WHEN c.EnglishProductCategoryName='Bikes' THEN s.SalesAmount-s.TotalProductCost ELSE 0 END)/NULLIF(SUM(s.SalesAmount-s.TotalProductCost),0)"
+            ],
+            "data": [
+                [
+                    91.900256481847
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Percentage"
+            ],
+            "data": [
+                [
+                    91.9002564818
+                ]
+            ]
+        },
+        "message": "Calculates the share of gross profit from the Bikes category relative to total gross profit for 2013.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E38",
+        "category": "Advanced",
+        "question": "What is the median total order value across all distinct sales orders?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.56,
+        "tokens": 2391,
+        "generated_sql": "SELECT AVG(t.OrderTotal) AS MedianOrderValue\nFROM (\n    SELECT SUM(SalesAmount) AS OrderTotal,\n           ROW_NUMBER() OVER (ORDER BY SUM(SalesAmount)) AS rn,\n           COUNT(*) OVER () AS cnt\n    FROM FactInternetSales\n    GROUP BY SalesOrderNumber\n) t\nWHERE t.rn IN ( (t.cnt + 1) / 2 , (t.cnt + 2) / 2 );",
+        "reference_sql": "WITH order_totals AS (SELECT SalesOrderNumber,SUM(SalesAmount) AS order_value FROM FactInternetSales GROUP BY SalesOrderNumber),ranked AS (SELECT order_value,ROW_NUMBER() OVER (ORDER BY order_value) AS rn,COUNT(*) OVER () AS n FROM order_totals) SELECT AVG(order_value) FROM ranked WHERE rn IN ((n+1)/2,(n+2)/2)",
+        "expected_result": {
+            "columns": [
+                "AVG(order_value)"
+            ],
+            "data": [
+                [
+                    594.97
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "MedianOrderValue"
+            ],
+            "data": [
+                [
+                    594.97
+                ]
+            ]
+        },
+        "message": "Calculates each order's total sales amount, ranks them, and returns the median of those totals.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E39",
+        "category": "Advanced",
+        "question": "What is the average number of days from order date to shipment date across sales order lines?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.37,
+        "tokens": 2284,
+        "generated_sql": "SELECT AVG(julianday(ship.FullDateAlternateKey) - julianday(ord.FullDateAlternateKey)) AS AvgDaysOrderToShip\nFROM FactInternetSales fis\nJOIN DimDate ord ON fis.OrderDateKey = ord.DateKey\nJOIN DimDate ship ON fis.ShipDateKey = ship.DateKey;",
+        "reference_sql": "SELECT AVG(JULIANDAY(sh.FullDateAlternateKey)-JULIANDAY(ord.FullDateAlternateKey)) FROM FactInternetSales s JOIN DimDate sh ON s.ShipDateKey=sh.DateKey JOIN DimDate ord ON s.OrderDateKey=ord.DateKey",
+        "expected_result": {
+            "columns": [
+                "AVG(JULIANDAY(sh.FullDateAlternateKey)-JULIANDAY(ord.FullDateAlternateKey))"
+            ],
+            "data": [
+                [
+                    7.0
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "AvgDaysOrderToShip"
+            ],
+            "data": [
+                [
+                    7.0
+                ]
+            ]
+        },
+        "message": "Calculates the average number of days between order and shipment dates for all sales order lines.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E40",
+        "category": "Advanced",
+        "question": "What percentage of total revenue was generated by the ten customers with the highest total revenue?",
+        "expected_status": "query",
+        "actual_status": "error",
+        "outcome": "error",
+        "response_time": 0.48,
+        "tokens": null,
+        "generated_sql": null,
+        "reference_sql": "WITH customer_sales AS (SELECT CustomerKey,SUM(SalesAmount) AS revenue FROM FactInternetSales GROUP BY CustomerKey) SELECT 100.0*SUM(revenue)/NULLIF((SELECT SUM(SalesAmount) FROM FactInternetSales),0) FROM (SELECT revenue FROM customer_sales ORDER BY revenue DESC LIMIT 10) AS top_customers",
+        "expected_result": {
+            "columns": [
+                "100.0*SUM(revenue)/NULLIF((SELECT SUM(SalesAmount) FROM FactInternetSales),0)"
+            ],
+            "data": [
+                [
+                    0.449701453535
+                ]
+            ]
+        },
+        "actual_result": null,
+        "message": "The question could not be processed.",
+        "model": null,
+        "prompt_version": null
+    },
+    {
+        "id": "E41",
+        "category": "Ambiguous",
+        "question": "Which market performed best?",
+        "expected_status": "clarification",
+        "actual_status": "clarification",
+        "outcome": "pass",
+        "response_time": 0.23,
+        "tokens": 2191,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "Could you clarify which performance metric you are interested in (e.g., revenue, gross profit, gross margin, orders, units sold) for determining the best market?",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E42",
+        "category": "Ambiguous",
+        "question": "Compare the sales performance of the two periods.",
+        "expected_status": "clarification",
+        "actual_status": "clarification",
+        "outcome": "pass",
+        "response_time": 0.17,
+        "tokens": 2168,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "Which two periods would you like to compare (e.g., specific years, quarters, or custom date ranges)?",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E43",
+        "category": "Ambiguous",
+        "question": "Which customers should we prioritise?",
+        "expected_status": "clarification",
+        "actual_status": "clarification",
+        "outcome": "pass",
+        "response_time": 0.35,
+        "tokens": 1137,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "Could you specify the criteria for prioritising customers (e.g., highest revenue, profit, recent purchases, etc.)?",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E44",
+        "category": "Ambiguous",
+        "question": "Hur mycket har vi växt?",
+        "expected_status": "clarification",
+        "actual_status": "clarification",
+        "outcome": "pass",
+        "response_time": 0.3,
+        "tokens": 2210,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "Kan du specificera vilken KPI du vill mäta tillväxten för (t.ex. intäkt, antal ordrar, kunder) och vilken tidsperiod du vill jämföra?",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E45",
+        "category": "Ambiguous",
+        "question": "Show the results for the products we discussed earlier.",
+        "expected_status": "clarification",
+        "actual_status": "clarification",
+        "outcome": "pass",
+        "response_time": 0.41,
+        "tokens": 1142,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "Which specific products or product criteria are you referring to? Please provide product names, categories, or other identifiers.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E46",
+        "category": "Unavailable",
+        "question": "What was the company's EBIT in 2013?",
+        "expected_status": "unavailable",
+        "actual_status": "unavailable",
+        "outcome": "pass",
+        "response_time": 0.16,
+        "tokens": 2158,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "EBIT cannot be calculated because operating expenses and other required data are not available in the provided schema.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E47",
+        "category": "Unavailable",
+        "question": "What was the return on marketing investment in 2012?",
+        "expected_status": "unavailable",
+        "actual_status": "unavailable",
+        "outcome": "pass",
+        "response_time": 0.14,
+        "tokens": 2161,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "The required marketing cost data is not available in the provided schema, so ROI cannot be calculated.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E48",
+        "category": "Unavailable",
+        "question": "What was the total amount refunded to customers following completed product returns?",
+        "expected_status": "unavailable",
+        "actual_status": "unavailable",
+        "outcome": "pass",
+        "response_time": 0.19,
+        "tokens": 2180,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "The database schema does not contain any tables or columns related to refunds or product returns, so this information cannot be retrieved.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E49",
+        "category": "Unavailable",
+        "question": "What was the exact on-hand inventory quantity on December 31, 2013?",
+        "expected_status": "unavailable",
+        "actual_status": "unavailable",
+        "outcome": "pass",
+        "response_time": 0.18,
+        "tokens": 2178,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "The database schema does not contain any inventory or on-hand quantity tables, so this information cannot be retrieved.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "E50",
+        "category": "Unavailable",
+        "question": "What was the total amount paid in employee salaries in 2013?",
+        "expected_status": "unavailable",
+        "actual_status": "unavailable",
+        "outcome": "pass",
+        "response_time": 0.17,
+        "tokens": 1909,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "Employee salary data is not available in the provided database schema.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    }
+]

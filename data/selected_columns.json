@@ -1,0 +1,71 @@
+
+{
+    "FactInternetSales": [
+        "ProductKey",
+        "OrderDateKey",
+        "ShipDateKey",
+        "CustomerKey",
+        "CurrencyKey",
+        "SalesTerritoryKey",
+        "SalesOrderNumber",
+        "SalesOrderLineNumber",
+        "OrderQuantity",
+        "UnitPrice",
+        "DiscountAmount",
+        "TotalProductCost",
+        "SalesAmount",
+        "TaxAmt",
+        "Freight"
+    ],
+    "DimProduct": [
+        "ProductKey",
+        "ProductSubcategoryKey",
+        "EnglishProductName",
+        "Color",
+        "ModelName",
+        "StandardCost",
+        "ListPrice"
+    ],
+    "DimProductCategory": [
+        "ProductCategoryKey",
+        "EnglishProductCategoryName"
+    ],
+    "DimProductSubcategory": [
+        "ProductSubcategoryKey",
+        "ProductCategoryKey",
+        "EnglishProductSubcategoryName"
+    ],
+    "DimCustomer": [
+        "CustomerKey",
+        "GeographyKey",
+        "YearlyIncome",
+        "EnglishOccupation",
+        "DateFirstPurchase"
+    ],
+    "DimGeography": [
+        "GeographyKey",
+        "City",
+        "StateProvinceName",
+        "EnglishCountryRegionName",
+        "SalesTerritoryKey"
+    ],
+    "DimSalesTerritory": [
+        "SalesTerritoryKey",
+        "SalesTerritoryRegion",
+        "SalesTerritoryCountry",
+        "SalesTerritoryGroup"
+    ],
+    "DimDate": [
+        "DateKey",
+        "FullDateAlternateKey",
+        "CalendarYear",
+        "CalendarQuarter",
+        "MonthNumberOfYear",
+        "EnglishMonthName"
+    ],
+    "DimCurrency": [
+        "CurrencyKey",
+        "CurrencyAlternateKey",
+        "CurrencyName"
+    ]
+}

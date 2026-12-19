@@ -1,0 +1,584 @@
+{
+    "DimCurrency": [
+        {
+            "name": "CurrencyKey",
+            "type": "int"
+        },
+        {
+            "name": "CurrencyAlternateKey",
+            "type": "nchar"
+        },
+        {
+            "name": "CurrencyName",
+            "type": "nvarchar"
+        }
+    ],
+    "DimCustomer": [
+        {
+            "name": "CustomerKey",
+            "type": "int"
+        },
+        {
+            "name": "GeographyKey",
+            "type": "int"
+        },
+        {
+            "name": "CustomerAlternateKey",
+            "type": "nvarchar"
+        },
+        {
+            "name": "Title",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FirstName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "MiddleName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "LastName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "NameStyle",
+            "type": "bit"
+        },
+        {
+            "name": "BirthDate",
+            "type": "date"
+        },
+        {
+            "name": "MaritalStatus",
+            "type": "nchar"
+        },
+        {
+            "name": "Suffix",
+            "type": "nvarchar"
+        },
+        {
+            "name": "Gender",
+            "type": "nvarchar"
+        },
+        {
+            "name": "EmailAddress",
+            "type": "nvarchar"
+        },
+        {
+            "name": "YearlyIncome",
+            "type": "money"
+        },
+        {
+            "name": "TotalChildren",
+            "type": "tinyint"
+        },
+        {
+            "name": "NumberChildrenAtHome",
+            "type": "tinyint"
+        },
+        {
+            "name": "EnglishEducation",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SpanishEducation",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchEducation",
+            "type": "nvarchar"
+        },
+        {
+            "name": "EnglishOccupation",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SpanishOccupation",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchOccupation",
+            "type": "nvarchar"
+        },
+        {
+            "name": "HouseOwnerFlag",
+            "type": "nchar"
+        },
+        {
+            "name": "NumberCarsOwned",
+            "type": "tinyint"
+        },
+        {
+            "name": "AddressLine1",
+            "type": "nvarchar"
+        },
+        {
+            "name": "AddressLine2",
+            "type": "nvarchar"
+        },
+        {
+            "name": "Phone",
+            "type": "nvarchar"
+        },
+        {
+            "name": "DateFirstPurchase",
+            "type": "date"
+        },
+        {
+            "name": "CommuteDistance",
+            "type": "nvarchar"
+        }
+    ],
+    "DimDate": [
+        {
+            "name": "DateKey",
+            "type": "int"
+        },
+        {
+            "name": "FullDateAlternateKey",
+            "type": "date"
+        },
+        {
+            "name": "DayNumberOfWeek",
+            "type": "tinyint"
+        },
+        {
+            "name": "EnglishDayNameOfWeek",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SpanishDayNameOfWeek",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchDayNameOfWeek",
+            "type": "nvarchar"
+        },
+        {
+            "name": "DayNumberOfMonth",
+            "type": "tinyint"
+        },
+        {
+            "name": "DayNumberOfYear",
+            "type": "smallint"
+        },
+        {
+            "name": "WeekNumberOfYear",
+            "type": "tinyint"
+        },
+        {
+            "name": "EnglishMonthName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SpanishMonthName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchMonthName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "MonthNumberOfYear",
+            "type": "tinyint"
+        },
+        {
+            "name": "CalendarQuarter",
+            "type": "tinyint"
+        },
+        {
+            "name": "CalendarYear",
+            "type": "smallint"
+        },
+        {
+            "name": "CalendarSemester",
+            "type": "tinyint"
+        },
+        {
+            "name": "FiscalQuarter",
+            "type": "tinyint"
+        },
+        {
+            "name": "FiscalYear",
+            "type": "smallint"
+        },
+        {
+            "name": "FiscalSemester",
+            "type": "tinyint"
+        }
+    ],
+    "DimGeography": [
+        {
+            "name": "GeographyKey",
+            "type": "int"
+        },
+        {
+            "name": "City",
+            "type": "nvarchar"
+        },
+        {
+            "name": "StateProvinceCode",
+            "type": "nvarchar"
+        },
+        {
+            "name": "StateProvinceName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "CountryRegionCode",
+            "type": "nvarchar"
+        },
+        {
+            "name": "EnglishCountryRegionName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SpanishCountryRegionName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchCountryRegionName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "PostalCode",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SalesTerritoryKey",
+            "type": "int"
+        },
+        {
+            "name": "IpAddressLocator",
+            "type": "nvarchar"
+        }
+    ],
+    "DimProduct": [
+        {
+            "name": "ProductKey",
+            "type": "int"
+        },
+        {
+            "name": "ProductAlternateKey",
+            "type": "nvarchar"
+        },
+        {
+            "name": "ProductSubcategoryKey",
+            "type": "int"
+        },
+        {
+            "name": "WeightUnitMeasureCode",
+            "type": "nchar"
+        },
+        {
+            "name": "SizeUnitMeasureCode",
+            "type": "nchar"
+        },
+        {
+            "name": "EnglishProductName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SpanishProductName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchProductName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "StandardCost",
+            "type": "money"
+        },
+        {
+            "name": "FinishedGoodsFlag",
+            "type": "bit"
+        },
+        {
+            "name": "Color",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SafetyStockLevel",
+            "type": "smallint"
+        },
+        {
+            "name": "ReorderPoint",
+            "type": "smallint"
+        },
+        {
+            "name": "ListPrice",
+            "type": "money"
+        },
+        {
+            "name": "Size",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SizeRange",
+            "type": "nvarchar"
+        },
+        {
+            "name": "Weight",
+            "type": "float"
+        },
+        {
+            "name": "DaysToManufacture",
+            "type": "int"
+        },
+        {
+            "name": "ProductLine",
+            "type": "nchar"
+        },
+        {
+            "name": "DealerPrice",
+            "type": "money"
+        },
+        {
+            "name": "Class",
+            "type": "nchar"
+        },
+        {
+            "name": "Style",
+            "type": "nchar"
+        },
+        {
+            "name": "ModelName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "LargePhoto",
+            "type": "varbinary"
+        },
+        {
+            "name": "EnglishDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "ChineseDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "ArabicDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "HebrewDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "ThaiDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "GermanDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "JapaneseDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "TurkishDescription",
+            "type": "nvarchar"
+        },
+        {
+            "name": "StartDate",
+            "type": "datetime"
+        },
+        {
+            "name": "EndDate",
+            "type": "datetime"
+        },
+        {
+            "name": "Status",
+            "type": "nvarchar"
+        }
+    ],
+    "DimProductCategory": [
+        {
+            "name": "ProductCategoryKey",
+            "type": "int"
+        },
+        {
+            "name": "ProductCategoryAlternateKey",
+            "type": "int"
+        },
+        {
+            "name": "EnglishProductCategoryName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SpanishProductCategoryName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchProductCategoryName",
+            "type": "nvarchar"
+        }
+    ],
+    "DimProductSubcategory": [
+        {
+            "name": "ProductSubcategoryKey",
+            "type": "int"
+        },
+        {
+            "name": "ProductSubcategoryAlternateKey",
+            "type": "int"
+        },
+        {
+            "name": "EnglishProductSubcategoryName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SpanishProductSubcategoryName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "FrenchProductSubcategoryName",
+            "type": "nvarchar"
+        },
+        {
+            "name": "ProductCategoryKey",
+            "type": "int"
+        }
+    ],
+    "DimSalesTerritory": [
+        {
+            "name": "SalesTerritoryKey",
+            "type": "int"
+        },
+        {
+            "name": "SalesTerritoryAlternateKey",
+            "type": "int"
+        },
+        {
+            "name": "SalesTerritoryRegion",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SalesTerritoryCountry",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SalesTerritoryGroup",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SalesTerritoryImage",
+            "type": "varbinary"
+        }
+    ],
+    "FactInternetSales": [
+        {
+            "name": "ProductKey",
+            "type": "int"
+        },
+        {
+            "name": "OrderDateKey",
+            "type": "int"
+        },
+        {
+            "name": "DueDateKey",
+            "type": "int"
+        },
+        {
+            "name": "ShipDateKey",
+            "type": "int"
+        },
+        {
+            "name": "CustomerKey",
+            "type": "int"
+        },
+        {
+            "name": "PromotionKey",
+            "type": "int"
+        },
+        {
+            "name": "CurrencyKey",
+            "type": "int"
+        },
+        {
+            "name": "SalesTerritoryKey",
+            "type": "int"
+        },
+        {
+            "name": "SalesOrderNumber",
+            "type": "nvarchar"
+        },
+        {
+            "name": "SalesOrderLineNumber",
+            "type": "tinyint"
+        },
+        {
+            "name": "RevisionNumber",
+            "type": "tinyint"
+        },
+        {
+            "name": "OrderQuantity",
+            "type": "smallint"
+        },
+        {
+            "name": "UnitPrice",
+            "type": "money"
+        },
+        {
+            "name": "ExtendedAmount",
+            "type": "money"
+        },
+        {
+            "name": "UnitPriceDiscountPct",
+            "type": "float"
+        },
+        {
+            "name": "DiscountAmount",
+            "type": "float"
+        },
+        {
+            "name": "ProductStandardCost",
+            "type": "money"
+        },
+        {
+            "name": "TotalProductCost",
+            "type": "money"
+        },
+        {
+            "name": "SalesAmount",
+            "type": "money"
+        },
+        {
+            "name": "TaxAmt",
+            "type": "money"
+        },
+        {
+            "name": "Freight",
+            "type": "money"
+        },
+        {
+            "name": "CarrierTrackingNumber",
+            "type": "nvarchar"
+        },
+        {
+            "name": "CustomerPONumber",
+            "type": "nvarchar"
+        },
+        {
+            "name": "OrderDate",
+            "type": "datetime"
+        },
+        {
+            "name": "DueDate",
+            "type": "datetime"
+        },
+        {
+            "name": "ShipDate",
+            "type": "datetime"
+        }
+    ]
+}

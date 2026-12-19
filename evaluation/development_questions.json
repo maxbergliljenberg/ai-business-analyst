@@ -1,0 +1,81 @@
+
+[
+    {
+        "id": "D01",
+        "category": "Sales",
+        "question": "Vad är den totala omsättningen?",
+        "expected_status": "query",
+        "comparison": "scalar",
+        "reference_sql": "SELECT SUM(SalesAmount) FROM FactInternetSales"
+    },
+    {
+        "id": "D02",
+        "category": "Profitability",
+        "question": "What is the total gross profit?",
+        "expected_status": "query",
+        "comparison": "scalar",
+        "reference_sql": "SELECT SUM(SalesAmount) - SUM(TotalProductCost) FROM FactInternetSales"
+    },
+    {
+        "id": "D03",
+        "category": "Profitability",
+        "question": "What is the overall gross margin in percent?",
+        "expected_status": "query",
+        "comparison": "scalar",
+        "reference_sql": "SELECT 100.0 * (SUM(SalesAmount) - SUM(TotalProductCost)) / NULLIF(SUM(SalesAmount), 0) FROM FactInternetSales"
+    },
+    {
+        "id": "D04",
+        "category": "Sales",
+        "question": "How many unique orders were placed in 2013?",
+        "expected_status": "query",
+        "comparison": "scalar",
+        "reference_sql": "SELECT COUNT(DISTINCT s.SalesOrderNumber) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey = d.DateKey WHERE d.CalendarYear = 2013"
+    },
+    {
+        "id": "D05",
+        "category": "Sales",
+        "question": "Show revenue by calendar year, with year and revenue.",
+        "expected_status": "query",
+        "comparison": "unordered",
+        "reference_sql": "SELECT d.CalendarYear, SUM(s.SalesAmount) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey = d.DateKey GROUP BY d.CalendarYear"
+    },
+    {
+        "id": "D06",
+        "category": "Products",
+        "question": "Show the five products with the highest gross profit. Return product key, product name and gross profit in descending order.",
+        "expected_status": "query",
+        "comparison": "ordered",
+        "reference_sql": "SELECT p.ProductKey, p.EnglishProductName, SUM(s.SalesAmount - s.TotalProductCost) AS GrossProfit FROM FactInternetSales s JOIN DimProduct p ON s.ProductKey = p.ProductKey GROUP BY p.ProductKey, p.EnglishProductName ORDER BY GrossProfit DESC LIMIT 5"
+    },
+    {
+        "id": "D07",
+        "category": "Markets",
+        "question": "Show total revenue by sales territory country. Return country and revenue.",
+        "expected_status": "query",
+        "comparison": "unordered",
+        "reference_sql": "SELECT t.SalesTerritoryCountry, SUM(s.SalesAmount) FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey = t.SalesTerritoryKey GROUP BY t.SalesTerritoryCountry"
+    },
+    {
+        "id": "D08",
+        "category": "Sales",
+        "question": "What is the average order value?",
+        "expected_status": "query",
+        "comparison": "scalar",
+        "reference_sql": "SELECT SUM(SalesAmount) / NULLIF(COUNT(DISTINCT SalesOrderNumber), 0) FROM FactInternetSales"
+    },
+    {
+        "id": "D09",
+        "category": "Ambiguous",
+        "question": "Vilken produkt är bäst?",
+        "expected_status": "clarification",
+        "reference_sql": null
+    },
+    {
+        "id": "D10",
+        "category": "Unavailable",
+        "question": "What is net profit after all operating expenses?",
+        "expected_status": "unavailable",
+        "reference_sql": null
+    }
+]

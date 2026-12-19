@@ -1,0 +1,444 @@
+[
+    {
+        "id": "D01",
+        "category": "Sales",
+        "question": "Vad är den totala omsättningen?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.44,
+        "tokens": 2272,
+        "generated_sql": "SELECT SUM(f.SalesAmount) AS TotalRevenue\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'",
+        "reference_sql": "SELECT SUM(SalesAmount) FROM FactInternetSales",
+        "expected_result": {
+            "columns": [
+                "SUM(SalesAmount)"
+            ],
+            "data": [
+                [
+                    29358677.2207
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "TotalRevenue"
+            ],
+            "data": [
+                [
+                    29358677.2207
+                ]
+            ]
+        },
+        "message": "Beräknar total omsättning (Revenue) för perioden 2010‑12‑29 till 2014‑01‑28.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D02",
+        "category": "Profitability",
+        "question": "What is the total gross profit?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.43,
+        "tokens": 1220,
+        "generated_sql": "SELECT SUM(f.SalesAmount) - SUM(f.TotalProductCost) AS GrossProfit\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'",
+        "reference_sql": "SELECT SUM(SalesAmount) - SUM(TotalProductCost) FROM FactInternetSales",
+        "expected_result": {
+            "columns": [
+                "SUM(SalesAmount) - SUM(TotalProductCost)"
+            ],
+            "data": [
+                [
+                    12080883.645
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "GrossProfit"
+            ],
+            "data": [
+                [
+                    12080883.645
+                ]
+            ]
+        },
+        "message": "Calculates total gross profit for internet sales in the reporting period.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D03",
+        "category": "Profitability",
+        "question": "What is the overall gross margin in percent?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.43,
+        "tokens": 1171,
+        "generated_sql": "SELECT 100.0 * (SUM(SalesAmount) - SUM(TotalProductCost)) / NULLIF(SUM(SalesAmount),0) AS GrossMarginPercent FROM FactInternetSales;",
+        "reference_sql": "SELECT 100.0 * (SUM(SalesAmount) - SUM(TotalProductCost)) / NULLIF(SUM(SalesAmount), 0) FROM FactInternetSales",
+        "expected_result": {
+            "columns": [
+                "100.0 * (SUM(SalesAmount) - SUM(TotalProductCost)) / NULLIF(SUM(SalesAmount), 0)"
+            ],
+            "data": [
+                [
+                    41.149277789948
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "GrossMarginPercent"
+            ],
+            "data": [
+                [
+                    41.1492777899
+                ]
+            ]
+        },
+        "message": "Calculates overall gross margin percentage for all internet sales.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D04",
+        "category": "Sales",
+        "question": "How many unique orders were placed in 2013?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.29,
+        "tokens": 2232,
+        "generated_sql": "SELECT COUNT(DISTINCT f.SalesOrderNumber) AS Orders_2013\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.CalendarYear = 2013;",
+        "reference_sql": "SELECT COUNT(DISTINCT s.SalesOrderNumber) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey = d.DateKey WHERE d.CalendarYear = 2013",
+        "expected_result": {
+            "columns": [
+                "COUNT(DISTINCT s.SalesOrderNumber)"
+            ],
+            "data": [
+                [
+                    21289
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Orders_2013"
+            ],
+            "data": [
+                [
+                    21289
+                ]
+            ]
+        },
+        "message": "Counts distinct orders for the year 2013 using the order date.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D05",
+        "category": "Sales",
+        "question": "Show revenue by calendar year, with year and revenue.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.32,
+        "tokens": 2245,
+        "generated_sql": "SELECT d.CalendarYear AS Year,\n       SUM(f.SalesAmount) AS Revenue\nFROM FactInternetSales f\nJOIN DimDate d ON f.OrderDateKey = d.DateKey\nWHERE d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'\nGROUP BY d.CalendarYear\nORDER BY d.CalendarYear;",
+        "reference_sql": "SELECT d.CalendarYear, SUM(s.SalesAmount) FROM FactInternetSales s JOIN DimDate d ON s.OrderDateKey = d.DateKey GROUP BY d.CalendarYear",
+        "expected_result": {
+            "columns": [
+                "CalendarYear",
+                "SUM(s.SalesAmount)"
+            ],
+            "data": [
+                [
+                    2010,
+                    43421.0364
+                ],
+                [
+                    2011,
+                    7075525.9291
+                ],
+                [
+                    2012,
+                    5842485.1952
+                ],
+                [
+                    2013,
+                    16351550.34
+                ],
+                [
+                    2014,
+                    45694.72
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Year",
+                "Revenue"
+            ],
+            "data": [
+                [
+                    2010,
+                    43421.0364
+                ],
+                [
+                    2011,
+                    7075525.9291
+                ],
+                [
+                    2012,
+                    5842485.1952
+                ],
+                [
+                    2013,
+                    16351550.34
+                ],
+                [
+                    2014,
+                    45694.72
+                ]
+            ]
+        },
+        "message": "Revenue aggregated per calendar year within the reporting period.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D06",
+        "category": "Products",
+        "question": "Show the five products with the highest gross profit. Return product key, product name and gross profit in descending order.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.41,
+        "tokens": 2318,
+        "generated_sql": "SELECT p.ProductKey,\n       p.EnglishProductName,\n       SUM(f.SalesAmount) - SUM(f.TotalProductCost) AS GrossProfit\nFROM FactInternetSales f\nJOIN DimProduct p ON f.ProductKey = p.ProductKey\nWHERE f.OrderDateKey IN (SELECT DateKey FROM DimDate WHERE FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28')\nGROUP BY p.ProductKey, p.EnglishProductName\nORDER BY GrossProfit DESC\nLIMIT 5;",
+        "reference_sql": "SELECT p.ProductKey, p.EnglishProductName, SUM(s.SalesAmount - s.TotalProductCost) AS GrossProfit FROM FactInternetSales s JOIN DimProduct p ON s.ProductKey = p.ProductKey GROUP BY p.ProductKey, p.EnglishProductName ORDER BY GrossProfit DESC LIMIT 5",
+        "expected_result": {
+            "columns": [
+                "ProductKey",
+                "EnglishProductName",
+                "GrossProfit"
+            ],
+            "data": [
+                [
+                    312,
+                    "Road-150 Red, 48",
+                    474150.84460000007
+                ],
+                [
+                    310,
+                    "Road-150 Red, 62",
+                    472743.86880000005
+                ],
+                [
+                    361,
+                    "Mountain-200 Black, 42",
+                    445364.71489999996
+                ],
+                [
+                    353,
+                    "Mountain-200 Silver, 38",
+                    444944.3509999999
+                ],
+                [
+                    363,
+                    "Mountain-200 Black, 46",
+                    437020.6452999999
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "ProductKey",
+                "EnglishProductName",
+                "GrossProfit"
+            ],
+            "data": [
+                [
+                    312,
+                    "Road-150 Red, 48",
+                    474150.8446000001
+                ],
+                [
+                    310,
+                    "Road-150 Red, 62",
+                    472743.8688000001
+                ],
+                [
+                    361,
+                    "Mountain-200 Black, 42",
+                    445364.7148999999
+                ],
+                [
+                    353,
+                    "Mountain-200 Silver, 38",
+                    444944.3509999999
+                ],
+                [
+                    363,
+                    "Mountain-200 Black, 46",
+                    437020.6453
+                ]
+            ]
+        },
+        "message": "Aggregates gross profit per product within the reporting period and returns the top five.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D07",
+        "category": "Markets",
+        "question": "Show total revenue by sales territory country. Return country and revenue.",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.45,
+        "tokens": 2305,
+        "generated_sql": "SELECT st.SalesTerritoryCountry AS Country,\n       SUM(fis.SalesAmount) AS Revenue\nFROM FactInternetSales fis\nJOIN DimSalesTerritory st ON fis.SalesTerritoryKey = st.SalesTerritoryKey\nJOIN DimDate d ON fis.OrderDateKey = d.DateKey\nWHERE d.FullDateAlternateKey BETWEEN '2010-12-29' AND '2014-01-28'\nGROUP BY st.SalesTerritoryCountry\nORDER BY Revenue DESC;",
+        "reference_sql": "SELECT t.SalesTerritoryCountry, SUM(s.SalesAmount) FROM FactInternetSales s JOIN DimSalesTerritory t ON s.SalesTerritoryKey = t.SalesTerritoryKey GROUP BY t.SalesTerritoryCountry",
+        "expected_result": {
+            "columns": [
+                "SalesTerritoryCountry",
+                "SUM(s.SalesAmount)"
+            ],
+            "data": [
+                [
+                    "Australia",
+                    9061000.5844
+                ],
+                [
+                    "Canada",
+                    1977844.8621
+                ],
+                [
+                    "France",
+                    2644017.7143
+                ],
+                [
+                    "Germany",
+                    2894312.3382
+                ],
+                [
+                    "United Kingdom",
+                    3391712.2109
+                ],
+                [
+                    "United States",
+                    9389789.5108
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "Country",
+                "Revenue"
+            ],
+            "data": [
+                [
+                    "United States",
+                    9389789.5108
+                ],
+                [
+                    "Australia",
+                    9061000.5844
+                ],
+                [
+                    "United Kingdom",
+                    3391712.2109
+                ],
+                [
+                    "Germany",
+                    2894312.3382
+                ],
+                [
+                    "France",
+                    2644017.7143
+                ],
+                [
+                    "Canada",
+                    1977844.8621
+                ]
+            ]
+        },
+        "message": "Aggregated revenue per sales territory country for the reporting period.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D08",
+        "category": "Sales",
+        "question": "What is the average order value?",
+        "expected_status": "query",
+        "actual_status": "query",
+        "outcome": "pass",
+        "response_time": 0.27,
+        "tokens": 1162,
+        "generated_sql": "SELECT SUM(SalesAmount) * 1.0 / NULLIF(COUNT(DISTINCT SalesOrderNumber),0) AS AverageOrderValue FROM FactInternetSales;",
+        "reference_sql": "SELECT SUM(SalesAmount) / NULLIF(COUNT(DISTINCT SalesOrderNumber), 0) FROM FactInternetSales",
+        "expected_result": {
+            "columns": [
+                "SUM(SalesAmount) / NULLIF(COUNT(DISTINCT SalesOrderNumber), 0)"
+            ],
+            "data": [
+                [
+                    1061.451145041397
+                ]
+            ]
+        },
+        "actual_result": {
+            "columns": [
+                "AverageOrderValue"
+            ],
+            "data": [
+                [
+                    1061.4511450414
+                ]
+            ]
+        },
+        "message": "Calculates the average order value across all internet sales.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D09",
+        "category": "Ambiguous",
+        "question": "Vilken produkt är bäst?",
+        "expected_status": "clarification",
+        "actual_status": "clarification",
+        "outcome": "pass",
+        "response_time": 0.29,
+        "tokens": 1167,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "Vilken produkt menar du? Vill du ha den med högst intäkt, högst bruttoresultat, högst marginal eller någon annan KPI?",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    },
+    {
+        "id": "D10",
+        "category": "Unavailable",
+        "question": "What is net profit after all operating expenses?",
+        "expected_status": "unavailable",
+        "actual_status": "unavailable",
+        "outcome": "pass",
+        "response_time": 0.17,
+        "tokens": 2168,
+        "generated_sql": null,
+        "reference_sql": null,
+        "expected_result": null,
+        "actual_result": null,
+        "message": "Operating expenses are not included in the available data, so net profit cannot be calculated.",
+        "model": "openai/gpt-oss-120b",
+        "prompt_version": "v1"
+    }
+]

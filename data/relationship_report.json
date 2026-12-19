@@ -1,0 +1,51 @@
+{
+    "FactInternetSales.ProductKey -> DimProduct.ProductKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "FactInternetSales.CustomerKey -> DimCustomer.CustomerKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "FactInternetSales.OrderDateKey -> DimDate.DateKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "FactInternetSales.ShipDateKey -> DimDate.DateKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "FactInternetSales.CurrencyKey -> DimCurrency.CurrencyKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "FactInternetSales.SalesTerritoryKey -> DimSalesTerritory.SalesTerritoryKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "DimProduct.ProductSubcategoryKey -> DimProductSubcategory.ProductSubcategoryKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 209
+    },
+    "DimProductSubcategory.ProductCategoryKey -> DimProductCategory.ProductCategoryKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "DimCustomer.GeographyKey -> DimGeography.GeographyKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "DimGeography.SalesTerritoryKey -> DimSalesTerritory.SalesTerritoryKey": {
+        "unmatched_keys": 0,
+        "missing_keys": 0
+    },
+    "sold_product_missing_values": {
+        "ProductKey": 0,
+        "ProductSubcategoryKey": 0,
+        "EnglishProductName": 0,
+        "Color": 0,
+        "ModelName": 0,
+        "StandardCost": 0,
+        "ListPrice": 0
+    }
+}

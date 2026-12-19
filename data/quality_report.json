@@ -1,0 +1,70 @@
+{
+    "FactInternetSales": {
+        "rows": 60398,
+        "columns": 15,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {}
+    },
+    "DimProduct": {
+        "rows": 606,
+        "columns": 7,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {
+            "ProductSubcategoryKey": 209,
+            "ModelName": 209,
+            "StandardCost": 211,
+            "ListPrice": 211
+        }
+    },
+    "DimProductCategory": {
+        "rows": 4,
+        "columns": 2,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {}
+    },
+    "DimProductSubcategory": {
+        "rows": 37,
+        "columns": 3,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {}
+    },
+    "DimCustomer": {
+        "rows": 18484,
+        "columns": 5,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {}
+    },
+    "DimGeography": {
+        "rows": 655,
+        "columns": 5,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {}
+    },
+    "DimSalesTerritory": {
+        "rows": 11,
+        "columns": 4,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {}
+    },
+    "DimDate": {
+        "rows": 3652,
+        "columns": 6,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {}
+    },
+    "DimCurrency": {
+        "rows": 105,
+        "columns": 3,
+        "duplicate_primary_keys": 0,
+        "missing_primary_keys": 0,
+        "missing_values": {}
+    }
+}

@@ -1,4 +1,3 @@
-
 import time
 import streamlit as st
 
@@ -6,6 +5,7 @@ from src.analyst import analyse_question
 from src.insights import generate_insight
 from src.visualizations import create_chart
 from src.demo_limits import reserve_question
+
 
 st.sidebar.title("AI Business Analyst")
 st.sidebar.caption("Max Berg Liljenberg")
@@ -15,6 +15,7 @@ st.sidebar.write("**Database:** AdventureWorks")
 st.sidebar.write("**Model:** GPT-OSS 120B")
 st.sidebar.write("**Access:** Read-only")
 
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -22,6 +23,7 @@ MAX_QUESTIONS_PER_SESSION = 10
 
 if "question_count" not in st.session_state:
     st.session_state.question_count = 0
+
 
 st.sidebar.caption(
     f"Demo limit: {MAX_QUESTIONS_PER_SESSION} questions per session."
@@ -31,10 +33,12 @@ if st.sidebar.button("New chat"):
     st.session_state.messages = []
     st.rerun()
 
+
 st.title("AI Business Analyst")
 st.caption("Explore business data using natural language.")
 
 example_question = None
+
 
 if not st.session_state.messages:
 
@@ -73,21 +77,26 @@ if not st.session_state.messages:
 
     col1, col2 = st.columns(2)
 
-with col1:
+    with col1:
 
-    if st.button("Omsättning per år", width="stretch"):
-        example_question = "Visa omsättningen per år."
+        if st.button("Omsättning per år", width="stretch"):
+            example_question = "Visa omsättningen per år."
 
-    if st.button("Mest lönsamma produkter", width="stretch"):
-        example_question = "Vilka fem produkter genererar högst bruttovinst?"
+        if st.button("Mest lönsamma produkter", width="stretch"):
+            example_question = (
+                "Vilka fem produkter genererar högst bruttovinst?"
+            )
 
-with col2:
+    with col2:
 
-    if st.button("Marknadsjämförelse", width="stretch"):
-        example_question = "Jämför omsättning och bruttovinst per land."
+        if st.button("Marknadsjämförelse", width="stretch"):
+            example_question = (
+                "Jämför omsättning och bruttovinst per land."
+            )
 
-    if st.button("Bruttomarginal", width="stretch"):
-        example_question = "Vad är den totala bruttomarginalen?"
+        if st.button("Bruttomarginal", width="stretch"):
+            example_question = "Vad är den totala bruttomarginalen?"
+
 
 def build_history(messages):
 
@@ -139,13 +148,14 @@ def display_result(result, index):
         chart = create_chart(result["data"])
 
         if chart is not None:
+
             st.plotly_chart(
                 chart,
                 width="stretch",
                 key=f"chart_{index}"
             )
 
-        if result["truncated"]:
+        if result.get("truncated"):
             st.warning("Result limited to 500 rows.")
 
         with st.expander("View generated SQL"):
@@ -157,9 +167,11 @@ def display_result(result, index):
         )
 
     elif result["status"] == "error":
+
         st.error(result["message"])
 
     else:
+
         st.write(result["message"])
 
 
@@ -168,9 +180,11 @@ for index, message in enumerate(st.session_state.messages):
     with st.chat_message(message["role"]):
 
         if message["role"] == "user":
+
             st.write(message["content"])
 
         else:
+
             display_result(message["result"], index)
 
 
@@ -181,18 +195,79 @@ question = st.chat_input(
 
 question = question or example_question
 
+
 if question:
 
     if st.session_state.question_count >= MAX_QUESTIONS_PER_SESSION:
+
         st.warning("You have reached the demo session limit.")
         st.stop()
 
     limit_message = reserve_question()
 
     if limit_message:
+
         st.warning(limit_message)
         st.stop()
 
     st.session_state.question_count += 1
 
     history = build_history(st.session_state.messages)
+
+    st.session_state.messages.append({
+        "role": "user",
+        "content": question
+    })
+
+    with st.chat_message("user"):
+
+        st.write(question)
+
+    with st.chat_message("assistant"):
+
+        with st.spinner("Analyserar företagsdata..."):
+
+            start = time.perf_counter()
+
+            try:
+
+                result = analyse_question(question, history)
+
+                if result["status"] == "query":
+
+                    try:
+
+                        result["insight"] = generate_insight(
+                            question, result
+                        )
+
+                    except Exception:
+
+                        result["insight"] = (
+                            "AI-tolkningen är för närvarande "
+                            "inte tillgänglig. Se resultatet nedan."
+                        )
+
+            except Exception:
+
+                result = {
+                    "status": "error",
+                    "message": (
+                        "Frågan kunde inte behandlas. "
+                        "Försök igen senare."
+                    )
+                }
+
+            result["end_to_end_time"] = (
+                time.perf_counter() - start
+            )
+
+        st.session_state.messages.append({
+            "role": "assistant",
+            "result": result
+        })
+
+        display_result(
+            result,
+            len(st.session_state.messages) - 1
+        )
